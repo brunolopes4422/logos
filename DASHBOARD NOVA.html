@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Análise Financeira por Centro de Custo – Julho/2025</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{
+      /* Paleta baseada nas logos: navy NOVA7 e dourados (NOVA7/PH) */
+      --brand:#0f2233;       /* navy escuro */
+      --brand-2:#c69c6d;     /* dourado PH */
+      --brand-3:#b08a3c;     /* dourado NOVA7 aproximado */
+      --bg:#f4f5f7;
+      --ink:#222;
+      --card:#fff;
+      --muted:#8c9ea3;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family: Roboto, Arial, sans-serif;
+      background:var(--bg); color:var(--ink);
+      margin:0; padding:16px;
+    }
+
+    /* Header com duas logos alinhadas e responsivo */
+    header{
+      max-width: 980px; margin:0 auto 16px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+    }
+    .brand-left, .brand-right{
+      display:flex; align-items:center; gap:10px;
+    }
+    .logo{
+      height:44px; width:auto; display:block; object-fit:contain;
+    }
+    h1{
+      flex:1 1 100%;
+      text-align:center; color:var(--brand);
+      font-size:clamp(18px, 3.8vw, 26px); margin:8px 0 0;
+    }
+
+    .card-container{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:12px; max-width:980px; margin:12px auto 20px;
+    }
+    .card{
+      background:var(--card); border-left:6px solid var(--brand);
+      padding:14px; box-shadow:0 2px 6px rgba(0,0,0,.08); border-radius:10px;
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .card strong{ font-size:14px; color:var(--brand) }
+    .big{ font-size:clamp(16px, 4.5vw, 22px); font-weight:700 }
+    .pos{ color:#118d57; font-weight:700 }
+    .neg{ color:#d14343; font-weight:700 }
+
+    .section{ max-width:980px; margin:16px auto; padding:0 4px; }
+    .section h2{ color:var(--brand); font-size:clamp(16px, 3.8vw, 22px); margin:0 0 10px }
+    .section p{ line-height:1.6; margin:0 0 8px }
+
+    /* Gráficos em pizza responsivos */
+    .chart-grid{
+      display:grid; gap:12px;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      max-width:980px; margin:0 auto 16px;
+    }
+    .chart-card{
+      background:var(--card); border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,.08);
+      padding:12px 12px 6px; display:flex; flex-direction:column; align-items:center;
+    }
+    .chart-title{ font-weight:600; color:var(--brand); margin:2px 0 8px; font-size:14px }
+    .chart-wrap{ position:relative; width:100%; max-width:560px; aspect-ratio:1/1; }
+
+    .table-wrapper{
+      background:var(--card); border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,.08);
+      overflow:auto; padding:8px;
+    }
+    table{ width:100%; border-collapse:collapse; min-width:680px; }
+    th,td{ border:1px solid #e6e6e6; padding:10px; text-align:left; font-size:14px }
+    th{ background:var(--brand); color:#fff; position:sticky; top:0 }
+
+    /* Mobile first — iPhone 13 (390px de largura) e similares */
+    @media (max-width: 480px){
+      body{ padding:12px }
+      header{ justify-content:center; }
+      .brand-left, .brand-right{ flex:1 1 auto; justify-content:center; }
+      .logo{ height:40px }
+      .card-container{ grid-template-columns:1fr; gap:10px }
+      .chart-grid{ grid-template-columns:1fr; gap:10px }
+      .chart-wrap{ aspect-ratio:1/1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-left">
+      <!-- LOGO do cliente à esquerda -->
+      <img src="https://i.postimg.cc/7LCcdDDZ/nova7-logo-transparent.png" alt="NOVA7" class="logo" />
+    </div>
+    <div class="brand-right">
+      <!-- Sua logo à direita -->
+      <img src="https://i.postimg.cc/pdg7t7XY/ph-consult-logo.png" alt="PH Consult Pro" class="logo" />
+    </div>
+    <h1>Análise Financeira por Centro de Custo – Julho/2025</h1>
+  </header>
+
+  <div class="card-container">
+    <div class="card">
+      <strong>Receitas Totais</strong>
+      <div class="big">R$ 865.136,59</div>
+    </div>
+    <div class="card">
+      <strong>Pagamentos Totais</strong>
+      <div class="big">R$ 1.098.253,16</div>
+    </div>
+    <div class="card">
+      <strong>Resultado Consolidado</strong>
+      <div class="big neg">R$ -233.116,57</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Resumo Executivo</h2>
+    <p>Em Julho/2025, o resultado foi deficitário em <strong>R$ 233.116,57</strong>. O centro <strong>Escritório</strong> concentrou R$ 407.619,91 em pagamentos frente a R$ 16.272,82 de receita. <strong>Cascavel, BCP e Guaratuba</strong> registraram superávit individual.</p>
+  </div>
+
+  <div class="section">
+    <h2>Comparativos Visuais</h2>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-title">Receitas por Centro de Custo</div>
+        <div class="chart-wrap"><canvas id="pizzaReceitas"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Pagamentos por Centro de Custo</div>
+        <div class="chart-wrap"><canvas id="pizzaPagamentos"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Comparativo por Centro de Custo</h2>
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>Centro de Custo</th>
+          <th>Receitas (R$)</th>
+          <th>Pagamentos (R$)</th>
+          <th>Resultado (R$)</th>
+        </tr>
+        <tr><td>OBRA CASCAVEL</td><td>276.583,90</td><td>204.923,25</td><td class="pos">+71.660,65</td></tr>
+        <tr><td>OBRA PENHA</td><td>196.049,90</td><td>238.556,28</td><td class="neg">-42.506,38</td></tr>
+        <tr><td>OBRA BCP</td><td>187.383,49</td><td>116.557,15</td><td class="pos">+70.826,34</td></tr>
+        <tr><td>OBRA GUARATUBA</td><td>99.136,17</td><td>63.122,16</td><td class="pos">+36.014,01</td></tr>
+        <tr><td>OBRA CARRAO (JUVEVÊ)</td><td>89.710,31</td><td>55.819,69</td><td class="pos">+33.890,62</td></tr>
+        <tr><td>ESCRITÓRIO</td><td>16.272,82</td><td>407.619,91</td><td class="neg">-391.347,09</td></tr>
+        <tr><td>OUTROS</td><td>0,00</td><td>11.155,72</td><td class="neg">-11.155,72</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Alertas Estratégicos</h2>
+    <p><strong>🔻 Escritório:</strong> principal gargalo. Reavaliar processos, quadro e contratos.</p>
+    <p><strong>✅ Superávit:</strong> Cascavel, BCP e Guaratuba como referência.</p>
+    <p><strong>⚠️ Obra Penha:</strong> revisar drivers de gasto e cronograma.</p>
+  </div>
+
+  <div class="section">
+    <h2>Conclusão</h2>
+    <p>Reduzir despesas administrativas e replicar boas práticas das obras superavitárias tende a reequilibrar o resultado consolidado.</p>
+  </div>
+
+  <script>
+    // Dados
+    const receitasLabels = ['OBRA CASCAVEL','OBRA PENHA','OBRA BCP','OBRA GUARATUBA','OBRA CARRAO (JUVEVÊ)','ESCRITÓRIO'];
+    const receitasData   = [276583.90, 196049.90, 187383.49, 99136.17, 89710.31, 16272.82];
+
+    const pagamentosLabels = ['ESCRITÓRIO','OBRA PENHA','OBRA CASCAVEL','OBRA BCP','OBRA GUARATUBA','OBRA CARRAO (JUVEVÊ)','OUTROS'];
+    const pagamentosData   = [407619.91, 238556.28, 204923.25, 116557.15, 63122.16, 55819.69, 11155.72];
+
+    // Paletas harmonizadas (navy + dourados)
+    const coresReceita = ['#0f2233','#193249','#254563','#35618a','#6b8fb1','#9cb6cf'];
+    const coresPagamento = ['#c69c6d','#b08a3c','#8c6d29','#6e5721','#8c9ea3','#566a6f','#b6c2c7'];
+
+    const basePieOptions = {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } },
+        tooltip: { callbacks: {
+          label: (ctx) => {
+            const v = ctx.parsed;
+            return `${ctx.label}: R$ ${v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+          }
+        }}
+      },
+      layout: { padding: 4 },
+    };
+
+    new Chart(document.getElementById('pizzaReceitas'), {
+      type: 'pie',
+      data: { labels: receitasLabels, datasets: [{ data: receitasData, backgroundColor: coresReceita }] },
+      options: basePieOptions
+    });
+
+    new Chart(document.getElementById('pizzaPagamentos'), {
+      type: 'pie',
+      data: { labels: pagamentosLabels, datasets: [{ data: pagamentosData, backgroundColor: coresPagamento }] },
+      options: basePieOptions
+    });
+  </script>
+</body>
+</html>
